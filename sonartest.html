@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- CODE SMELL: Lang attribute is missing in the html tag -->
+<html>
+<head>
+    <!-- ACCESSIBILITY/BUG: Missing viewport meta tag for responsive design -->
+    <!-- CODE SMELL: Empty title tag -->
+    <title></title>
+</head>
+<body>
+
+    <!-- SECURITY HOTSPOT: Absolute HTTP link instead of secure HTTPS -->
+    <a href="http://example.com">Login via Insecure Link</a>
+
+    <!-- ACCESSIBILITY: Image completely missing an 'alt' attribute -->
+    <img src="banner.jpg">
+
+    <!-- CODE SMELL: Redundant alt text (using words like "image" or "photo") -->
+    <img src="avatar.png" alt="An image of the user profile avatar">
+
+    <!-- BUG: Duplicate ID attributes in the same document -->
+    <div id="unique-card">First Card</div>
+    <div id="unique-card">Second Card (Duplicate ID)</div>
+
+    <!-- CODE SMELL: Using obsolete/deprecated HTML presentation tags -->
+    <center>
+        <font size="4" color="red">This formatting should use CSS instead.</font>
+    </center>
+
+    <!-- CODE SMELL: Empty interactive element -->
+    <button class="submit-btn"></button>
+
+    <!-- SECURITY: Inline script introducing Cross-Site Scripting (XSS) risks -->
+    <script>
+        // CODE SMELL: Leftover debugging console log
+        console.log("Debug mode active");
+        
+        // SECURITY VULNERABILITY: Unsafely handling user data
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('name');
+        document.write("Hello " + name); 
+    </script>
+
+</body>
+</html>
